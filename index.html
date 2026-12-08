@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti, mamá ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #fce4ec);
+    font-family: Georgia, serif;
+    color: #880e4f;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.contenedor {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 430px;
+    margin: 55px auto;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.88);
+    border: 2px solid white;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #ad145755;
+}
+
+h1 {
+    color: #c2185b;
+    font-size: 28px;
+}
+
+h2 {
+    color: #ad1457;
+}
+
+p {
+    line-height: 1.8;
+}
+
+input {
+    width: 90%;
+    padding: 14px;
+    border: 2px solid #ec407a;
+    border-radius: 15px;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    background: #ec407a;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 25px;
+    font-size: 16px;
+    margin: 15px 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #ec407a55;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.oculto {
+    display: none;
+}
+
+.flores {
+    font-size: 35px;
+    margin: 20px;
+}
+
+.sobre {
+    font-size: 85px;
+    cursor: pointer;
+    animation: latido 1.5s infinite;
+}
+
+#mensaje {
+    display: none;
+    white-space: pre-line;
+    font-size: 16px;
+    line-height: 1.9;
+    animation: aparecer 2s ease;
+}
+
+#sorpresa {
+    display: none;
+    animation: aparecer 2s ease;
+}
+
+.firma {
+    font-size: 18px;
+    color: #c2185b;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.petalo {
+    position: fixed;
+    top: -40px;
+    z-index: 1;
+    pointer-events: none;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(600deg);
+        opacity: 0;
+    }
+}
+
+@keyframes latido {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #ad1457;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- BIENVENIDA -->
+    <section id="inicio">
+
+        <div class="flores">🌹💗🌷</div>
+
+        <h1>Para ti, mamá ❤️</h1>
+
+        <p>
+            He preparado algo muy especial
+            para una persona maravillosa.
+        </p>
+
+        <h2>¿Cómo te llamas? 🥰</h2>
+
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Escribe tu nombre..."
+            maxlength="35"
+        >
+
+        <br>
+
+        <button onclick="comenzar()">
+            Abrir mi sorpresa 💌
+        </button>
+
+    </section>
+
+    <!-- CARTA -->
+    <section id="carta" class="oculto">
+
+        <h1 id="titulo"></h1>
+
+        <div class="flores">🌸🌹🌸</div>
+
+        <p>Hay algo que quiero decirte...</p>
+
+        <div class="sobre" id="sobre"
+             onclick="abrirCarta()">
+            💌
+        </div>
+
+        <p id="instruccion">
+            Toca el sobre para descubrir tu carta ❤️
+        </p>
+
+        <div id="mensaje"></div>
+
+        <button id="botonSorpresa"
+                class="oculto"
+                onclick="mostrarSorpresa()">
+            Tengo otra sorpresa 🥹
+        </button>
+
+    </section>
+
+    <!-- SORPRESA FINAL -->
+    <section id="sorpresa" class="oculto">
+
+        <div class="flores">💐❤️💐</div>
+
+        <h1>¡Te amo, mamá!</h1>
+
+        <p>
+            Si pudiera regalarte algo en esta vida,
+            te regalaría la capacidad de verte
+            a través de mis ojos.
+
+            Así comprenderías lo especial
+            y maravillosa que eres para mí.
+
+            Gracias por existir,
+            por tu amor y por nunca rendirte.
+
+            Siempre serás mi orgullo,
+            mi inspiración y mi hogar.
+        </p>
+
+        <h2>❤️ Eres mi mayor regalo ❤️</h2>
+
+        <div class="firma">
+            Creado con todo mi amor,<br>
+            Abdias 🌹
+        </div>
+
+        <div class="flores">🌷🌸🌷</div>
+
+    </section>
+
+    <footer>
+        Una pequeña sorpresa hecha con amor ❤️
+    </footer>
+
+</div>
+
+<script>
+
+let nombreMama = "";
+
+function comenzar() {
+
+    nombreMama = document
+        .getElementById("nombre")
+        .value.trim();
+
+    if (nombreMama === "") {
+        alert("Por favor, escribe tu nombre ❤️");
+        return;
+    }
+
+    document.getElementById("inicio").style.display = "none";
+
+    document.getElementById("carta").style.display = "block";
+
+    document.getElementById("titulo").innerText =
+        "🌹 ¡Feliz día, " + nombreMama + "!";
+
+    crearPetalos();
+}
+
+function abrirCarta() {
+
+    document.getElementById("sobre").innerText = "💖";
+
+    document.getElementById("instruccion").style.display = "none";
+
+    document.getElementById("mensaje").innerText =
+
+`Querida ${nombreMama} ❤️
+
+Hoy quiero dedicarte estas palabras
+que salen directamente de mi corazón.
+
+Gracias por cada abrazo,
+por tus consejos y por tus sacrificios.
+
+Gracias por estar conmigo incluso
+en los momentos más difíciles.
+
+Tal vez no siempre encuentre
+las palabras correctas para decirlo,
+pero quiero que sepas algo:
+
+ERES UNA PERSONA INCREÍBLE.
+
+Si pudiera volver a nacer,
+le pediría a Dios que me permitiera
+volver a ser tu hijo.
+
+No existe distancia, tiempo
+ni dificultad que cambie
+el amor que siento por ti.
+
+Te amo con todo mi corazón.
+
+¡FELIZ DÍA, MAMÁ! 🌹`;
+
+    document.getElementById("mensaje").style.display = "block";
+
+    document.getElementById("botonSorpresa").style.display =
+        "inline-block";
+}
+
+function mostrarSorpresa() {
+
+    document.getElementById("sorpresa").style.display = "block";
+
+    document.getElementById("botonSorpresa").style.display = "none";
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+
+    crearPetalos();
+}
+
+function crearPetalos() {
+
+    setInterval(() => {
+
+        const petalo = document.createElement("div");
+
+        petalo.className = "petalo";
+
+        const flores = ["🌸", "🌹", "💗", "🌷"];
+
+        petalo.innerText =
+            flores[Math.floor(Math.random() * flores.length)];
+
+        petalo.style.left = Math.random() * 100 + "vw";
+
+        petalo.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        petalo.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+
+        document.body.appendChild(petalo);
+
+        setTimeout(() => {
+            petalo.remove();
+        }, 9000);
+
+    }, 450);
+}
+
+</script>
+
+</body>
+</html>
